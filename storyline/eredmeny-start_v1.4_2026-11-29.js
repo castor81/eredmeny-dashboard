@@ -1,5 +1,6 @@
-// eredmeny-start v1.3 – 2026-11-29
-// "Oklevél - név/szervezet" dia, "Tovább" gomb: Execute JavaScript trigger (a "Jump to slide" trigger fölé).
+// eredmeny-start v1.4 – 2026-11-29
+// "1.19 Oklevél" dia: Execute JavaScript trigger, When: timeline starts, Object: this slide.
+// v1.4: a küldés az oklevél-dián történik, ahol a Name és a "(Teszt: %Quiz2.ScorePercent% %)" szöveg is látszik.
 // A név a teszt UTÁN kerül megadásra, ezért ez a script küldi el a nevet ÉS a már megszerzett százalékot.
 // v1.3: a százalékot elsősorban a dián látható "Teszteredmény: NN%" szövegdobozból olvassa (a GetVar a Quiz2.* változókra null-t ad),
 //       így amit a dián lát a hallgató, pontosan az kerül a dashboardra.
@@ -9,7 +10,7 @@
   var player = GetPlayer();
   var WEBHOOK = "https://castor81.app.n8n.cloud/webhook/eredmeny-rogzites";
   var QUIZZES = ["Quiz2", "Quiz1"];
-  var dbg = { v: "start-1.3" };
+  var dbg = { v: "start-1.4" };
 
   function raw(name) {
     try { var v = player.GetVar(name); return v === undefined ? "undef" : v; } catch (e) { return "err"; }
@@ -20,7 +21,7 @@
     return isNaN(n) ? null : n;
   }
   function domPct() {
-    var re = /Teszteredm[^:]*:\s*(\d+(?:[.,]\d+)?)\s*%/i;
+    var re = /Teszt:\s*(\d+(?:[.,]\d+)?)\s*%/i;
     var docs = [document];
     try { if (window.parent && window.parent.document && window.parent.document !== document) { docs.push(window.parent.document); } } catch (e) {}
     for (var d = 0; d < docs.length; d++) {
@@ -72,8 +73,13 @@
       : "r-" + Date.now() + "-" + Math.random().toString(16).slice(2, 10);
     player.SetVar("rekordId", rid);
   }
-  var pct = readPct();
-  dbg.pct = pct;
+  var tries = 0;
+  function go() {
+    var pct = readPct();
+    if (pct === null && tries < 6) { tries++; setTimeout(go, 500); return; }
+    dbg.pct = pct; dbg.tries = tries;
+    send(pct);
+  }
 
   function post(body, max, attempt, done) {
     function retryOrDone() {
@@ -90,9 +96,13 @@
     }).catch(retryOrDone);
   }
 
-  post({ action: "start", rid: rid, szoveg: szoveg, dbg: dbg }, 2, 1, function () {
-    if (pct !== null && pct >= 0 && pct <= 100) {
-      post({ action: "result", rid: rid, szoveg: szoveg, szazalek: pct, dbg: dbg }, 3, 1);
-    }
-  });
+  function send(pct) {
+    post({ action: "start", rid: rid, szoveg: szoveg, dbg: dbg }, 2, 1, function () {
+      if (pct !== null && pct >= 0 && pct <= 100) {
+        post({ action: "result", rid: rid, szoveg: szoveg, szazalek: pct, dbg: dbg }, 3, 1);
+      }
+    });
+  }
+
+  setTimeout(go, 600);
 })();

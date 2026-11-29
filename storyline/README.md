@@ -24,8 +24,7 @@ A százalékot a script több forrásból olvassa (`szazalek`, `Quiz2.ScorePerce
 ## szazalek-masolas v1.1 (2026-11-29)
 Az 1.17 dián (alap réteg, timeline starts, a `Submit results` alatt) futó JavaScript másolja a kvíz százalékát a `szazalek` változóba. A `%Quiz2.ScorePercent%` hivatkozás Adjust variable triggerben NEM értékelődik ki (szó szerint a szöveg kerül a változóba), ezért ott nem használható.
 
-## v1.3 (2026-11-29) – százalék a dián látható szövegből
-A `GetVar("Quiz2.ScorePercent")` JavaScriptből null-t ad (az n8n napló bizonyítja), ezért:
-- A név/szervezet dián (1.18) legyen egy látható szövegdoboz: `Teszteredmény: %Quiz2.ScorePercent%%` (a szövegben a hivatkozás működik).
-- A „Tovább" gombon az `eredmeny-start_v1.3_2026-11-29.js` script ezt a szöveget olvassa ki és küldi el.
-- A korábbi `szazalek-masolas` JS trigger és az Adjust variable trigger az 1.17 dián törölhető.
+## v1.4 (2026-11-29) – küldés az 1.19 Oklevél dián
+- Az 1.19 dián már van `(Teszt: %Quiz2.ScorePercent% %)` szöveg és a `Name` is: innen jön minden adat.
+- `eredmeny-start_v1.4_2026-11-29.js`: 1.19 dia, Execute JavaScript, When: timeline starts, Object: this slide.
+- Az 1.18 dián a „Tovább" gombról a korábbi küldő JavaScript trigger törölhető; az 1.17 dián az Adjust variable és a `szazalek-masolas` trigger is.
