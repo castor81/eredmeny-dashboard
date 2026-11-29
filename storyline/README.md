@@ -28,3 +28,8 @@ Az 1.17 dián (alap réteg, timeline starts, a `Submit results` alatt) futó Jav
 - Az 1.19 dián már van `(Teszt: %Quiz2.ScorePercent% %)` szöveg és a `Name` is: innen jön minden adat.
 - `eredmeny-start_v1.4_2026-11-29.js`: 1.19 dia, Execute JavaScript, When: timeline starts, Object: this slide.
 - Az 1.18 dián a „Tovább" gombról a korábbi küldő JavaScript trigger törölhető; az 1.17 dián az Adjust variable és a `szazalek-masolas` trigger is.
+
+## Oklevél nyomtatás (oklevel-nyomtatas_v1.0, 2026-11-29)
+Az 1.19 dián a nyomtató ikon (Icon 1) „Print slide" triggere helyett: Execute JavaScript, When: user clicks.
+A script A4 fekvő lapot kényszerít (@page, 0 margó), a diát vízszintesen és függőlegesen középre igazítja és a lapra illeszti (96%-os tartalékkal), a háttérszíneket is nyomtatja. Chrome-ban tesztelve (1 lap, középen).
+Az ikon kihagyása a nyomtatásból: az ikon alternatív szövege (Accessibility) legyen „Nyomtatás".
