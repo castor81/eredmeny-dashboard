@@ -20,3 +20,6 @@ A név megadása a teszt UTÁN van (Tesztkérdések → eredmény dia → „Okl
 
 ## v1.2 (2026-11-27)
 A százalékot a script több forrásból olvassa (`szazalek`, `Quiz2.ScorePercent`, `Quiz1.ScorePercent`, végül a `ScorePoints`/`PassPoints`/`PassPercent` változókból számolja). A kérés `dbg` mezője az n8n végrehajtási naplóban megmutatja, mit látott a script – hibakereséshez.
+
+## szazalek-masolas v1.1 (2026-11-29)
+Az 1.17 dián (alap réteg, timeline starts, a `Submit results` alatt) futó JavaScript másolja a kvíz százalékát a `szazalek` változóba. A `%Quiz2.ScorePercent%` hivatkozás Adjust variable triggerben NEM értékelődik ki (szó szerint a szöveg kerül a változóba), ezért ott nem használható.
