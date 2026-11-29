@@ -1,13 +1,15 @@
-// eredmeny-start v1.2 – 2026-11-27
+// eredmeny-start v1.3 – 2026-11-29
 // "Oklevél - név/szervezet" dia, "Tovább" gomb: Execute JavaScript trigger (a "Jump to slide" trigger fölé).
 // A név a teszt UTÁN kerül megadásra, ezért ez a script küldi el a nevet ÉS a már megszerzett százalékot.
+// v1.3: a százalékot elsősorban a dián látható "Teszteredmény: NN%" szövegdobozból olvassa (a GetVar a Quiz2.* változókra null-t ad),
+//       így amit a dián lát a hallgató, pontosan az kerül a dashboardra.
 // v1.2: a százalék több forrásból olvasható (szazalek, Quiz2/Quiz1.ScorePercent, vagy pontokból számolva),
 //       és a "dbg" mező megmutatja az n8n naplójában, mit látott a script (hibakereséshez).
 (function () {
   var player = GetPlayer();
   var WEBHOOK = "https://castor81.app.n8n.cloud/webhook/eredmeny-rogzites";
   var QUIZZES = ["Quiz2", "Quiz1"];
-  var dbg = { v: "start-1.2" };
+  var dbg = { v: "start-1.3" };
 
   function raw(name) {
     try { var v = player.GetVar(name); return v === undefined ? "undef" : v; } catch (e) { return "err"; }
@@ -17,7 +19,30 @@
     var n = Number(v);
     return isNaN(n) ? null : n;
   }
+  function domPct() {
+    var re = /Teszteredm[^:]*:\s*(\d+(?:[.,]\d+)?)\s*%/i;
+    var docs = [document];
+    try { if (window.parent && window.parent.document && window.parent.document !== document) { docs.push(window.parent.document); } } catch (e) {}
+    for (var d = 0; d < docs.length; d++) {
+      try {
+        var walker = docs[d].createTreeWalker(docs[d].body, NodeFilter.SHOW_TEXT, null, false);
+        var acc = "", node;
+        while ((node = walker.nextNode())) { acc += node.nodeValue; }
+        var m = re.exec(acc.replace(/\s+/g, " "));
+        if (m) { dbg.dom = m[0]; return Number(m[1].replace(",", ".")); }
+        var els = docs[d].querySelectorAll("[aria-label]");
+        for (var i = 0; i < els.length; i++) {
+          var m2 = re.exec(els[i].getAttribute("aria-label") || "");
+          if (m2) { dbg.dom = m2[0]; return Number(m2[1].replace(",", ".")); }
+        }
+      } catch (e2) { dbg.domErr = String(e2); }
+    }
+    dbg.dom = "nincs";
+    return null;
+  }
   function readPct() {
+    var fromDom = domPct();
+    if (fromDom !== null) { return fromDom; }
     var names = ["szazalek"];
     QUIZZES.forEach(function (q) { names.push(q + ".ScorePercent"); });
     for (var i = 0; i < names.length; i++) {
