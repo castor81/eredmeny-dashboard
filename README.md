@@ -30,3 +30,9 @@ A `Master` belépéssel (szervezet: `Master`) minden szervezet eredménye látsz
 
 ## Soronkénti törlés (v1.2, 2026-11-24)
 Minden sor végén „Törlés" gomb (megerősítéssel). Végpont: `POST /webhook/eredmeny-torles` `{action:"delete", token, rid}`. A szervezet csak a saját sorait törölheti, a Master bármelyiket; a törlés végleges (az n8n `eredmeny_eredmenyek` táblából).
+
+## Jelszó módosítása (v1.3, 2026-12-07)
+A dashboard fejlécében a „Jelszó módosítása" gomb ablakot nyit. Végpont: `POST /webhook/eredmeny-api` `{action:"changepw", token, oldPassword, newPassword, target?}`.
+- Minden szervezet a saját jelszavát a jelenlegi jelszó megadásával módosíthatja (az új jelszó legalább 8 karakter).
+- A Master bármely szervezet (THP, BTKK) jelszavát beállíthatja a jelenlegi jelszó nélkül, a sajátját a jelenlegivel.
+- Szerver oldali ellenőrzés; a tárolt érték továbbra is `sha256(orgId:jelszó)`. A szervezetlista a `CONFIG.ORGS` tömbben van (`dashboard.html`).
