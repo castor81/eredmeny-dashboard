@@ -36,3 +36,7 @@ A dashboard fejlécében a „Jelszó módosítása" gomb ablakot nyit. Végpont
 - Minden szervezet a saját jelszavát a jelenlegi jelszó megadásával módosíthatja (az új jelszó legalább 8 karakter).
 - A Master bármely szervezet (THP, BTKK) jelszavát beállíthatja a jelenlegi jelszó nélkül, a sajátját a jelenlegivel.
 - Szerver oldali ellenőrzés; a tárolt érték továbbra is `sha256(orgId:jelszó)`. A szervezetlista a `CONFIG.ORGS` tömbben van (`dashboard.html`).
+
+## Belépő oldal v2.0 (2026-12-09)
+A gránátos belépő (v1.1, három.js) helyét az OSCAR-FORESIGHT belépő felülete vette át: fotóháttér, forgó idézet (Zrínyi, Szun-ce, Machiavelli, Clausewitz), üvegpanel a HM és MH címerrel. A belépés logikája változatlan (`POST /webhook/eredmeny-api` `{action:"login"}`, munkamenet: `sessionStorage.ed_session`, átirányítás: `dashboard.html`).
+Fájlok: `index.html`, `assets/` (login.jpg, címerek, `quotes.js`, betűtípusok). A régi gránátos oldal: `versions/index_v1.1_grenade_2026-11-24.html` és a git-előzmények (`5a6f5c0`). Az oldalon saját tartalombiztonsági irányelv (CSP) van, csak az n8n API-hoz csatlakozhat.

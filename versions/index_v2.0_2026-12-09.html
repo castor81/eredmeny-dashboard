@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://castor81.app.n8n.cloud; form-action 'none'; base-uri 'none'">
+<meta name="theme-color" content="#23211a">
+<meta name="robots" content="noindex, nofollow">
+<title>Belépés – eredmények</title>
+<style>
+@font-face{font-family:Montserrat;font-weight:400;font-display:swap;src:url(assets/fonts/montserrat-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Montserrat;font-weight:400;font-display:swap;src:url(assets/fonts/montserrat-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Montserrat;font-weight:600;font-display:swap;src:url(assets/fonts/montserrat-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Montserrat;font-weight:600;font-display:swap;src:url(assets/fonts/montserrat-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Playfair Display";font-weight:700;font-display:swap;src:url(assets/fonts/playfair-display-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Playfair Display";font-weight:700;font-display:swap;src:url(assets/fonts/playfair-display-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+/* Arculat: OSCAR-FORESIGHT belépő (fotó + idézet + üvegpanel) */
+:root{--olive:#645d45;--khaki:#918867;--sand:#e4dfca;--red:#a43b26;--gold:#b5850f;--navy:#262a3d;
+--base:#23211a;--ink:#f3f0e3;--muted:#c3bda5;--line:rgba(228,223,202,.18);--gold-t:#e0b44a;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{min-height:100vh;font:14px/1.5 Montserrat,"Segoe UI",sans-serif;background:var(--base);color:var(--ink)}
+h1{font-family:"Playfair Display",Georgia,serif;font-weight:700;line-height:1.2}
+
+#login{position:fixed;inset:0;display:flex;gap:4vw;align-items:stretch;overflow:auto;padding:24px;
+  background:linear-gradient(90deg,rgba(14,14,10,.72),rgba(14,14,10,.3) 55%,rgba(14,14,10,.55)),url(assets/login.jpg) center/cover var(--base)}
+.glass{background:linear-gradient(160deg,rgba(228,223,202,.13),rgba(228,223,202,.05));border:1px solid var(--line);border-radius:20px;backdrop-filter:blur(18px) saturate(1.25);-webkit-backdrop-filter:blur(18px) saturate(1.25);box-shadow:0 18px 40px rgba(10,10,6,.3),inset 0 1px 0 rgba(255,255,255,.08)}
+
+#quote{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;margin:0;min-width:0;text-shadow:0 2px 18px rgba(0,0,0,.85)}
+#quote blockquote{margin:0;max-width:22em;font-family:"Playfair Display",Georgia,serif;font-size:clamp(20px,2.7vw,36px);line-height:1.4;text-wrap:balance}
+#quote figcaption{margin-top:22px;padding-top:14px;border-top:2px solid var(--gold);min-width:180px}
+#quote b{display:block;font-size:16px;font-weight:600;color:var(--sand)}
+#quote span{font-size:12px;color:var(--muted)}
+
+#form{flex:none;width:min(400px,100%);margin:auto 3vw auto 0;padding:30px 32px;display:grid;grid-template-columns:1fr 1fr;column-gap:16px;background:linear-gradient(160deg,rgba(100,93,69,.34),rgba(38,42,61,.3))}
+#form>*{grid-column:1/-1}
+#form img{grid-column:auto;height:84px;max-width:100%;object-fit:contain;justify-self:center;margin-bottom:14px}
+#form h1{font-size:28px;margin:0;text-align:center}
+.sub{margin:0 0 14px;text-align:center;color:var(--sand)}
+#form label{margin-top:8px;color:var(--sand)}
+input,button{font:inherit;color:inherit;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:rgba(18,18,12,.38)}
+input{width:100%}
+button{cursor:pointer}
+button:hover:not(:disabled){border-color:var(--khaki)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:2px solid var(--gold-t);outline-offset:2px}
+button.primary{background:var(--gold);border-color:var(--gold);color:#1b1708;font-weight:600;padding:11px;margin-top:4px}
+.pw{position:relative}
+.pw input{padding-right:78px}
+.pw button{position:absolute;right:5px;top:5px;bottom:5px;padding:0 12px;font-size:12px;color:var(--sand)}
+#msg{color:#ffc4b6;margin:6px 0;min-height:1.5em}
+.foot{margin:14px 0 0;text-align:center;font-size:11px;color:var(--muted)}
+
+@media (max-width:720px){#login{flex-direction:column;align-items:center;gap:18px}#quote{flex:none;margin-top:auto}#form{margin:0 0 auto;padding:22px}}
+@media print{#login{display:none}}
+</style>
+</head>
+<body>
+<section id="login">
+  <figure id="quote">
+    <blockquote></blockquote>
+    <figcaption><b></b><span></span></figcaption>
+  </figure>
+  <form id="form" class="glass" novalidate autocomplete="on">
+    <img src="assets/logo-hm.png" alt="Honvédelmi Minisztérium">
+    <img src="assets/logo-mh.png" alt="Magyar Honvédség">
+    <h1>Eredmények</h1>
+    <p class="sub">Szervezeti teszteredmény-áttekintés</p>
+    <label for="username">Szervezet</label>
+    <input id="username" name="username" placeholder="pl. MH THP" autocomplete="off" autocapitalize="none" spellcheck="false" required autofocus>
+    <label for="password">Jelszó</label>
+    <div class="pw">
+      <input id="password" name="password" type="password" autocomplete="current-password" required>
+      <button id="pw-toggle" type="button" aria-label="Jelszó megjelenítése">Mutat</button>
+    </div>
+    <p id="msg" role="alert" aria-live="assertive"></p>
+    <button id="submit" class="primary" type="submit">Belépés</button>
+    <p class="foot" id="ver"></p>
+  </form>
+</section>
+<noscript><p style="position:fixed;inset:auto 0 12px;text-align:center">Az oldal működéséhez JavaScript szükséges.</p></noscript>
+<script type="module">
+import { nextQuote } from "./assets/quotes.js";
+const CONFIG = {
+  VERSION: "2.0",
+  VERSION_DATE: "2026-12-09",
+  API_URL: "https://castor81.app.n8n.cloud/webhook/eredmeny-api",
+  APP_URL: "dashboard.html"
+};
+const $ = (id) => document.getElementById(id);
+$("ver").textContent = "Belépő v" + CONFIG.VERSION + " · " + CONFIG.VERSION_DATE;
+
+// Minden megnyitáskor új idézet (felváltva magyar és külföldi szerző)
+{
+  const KEY = "eredmeny-quote";
+  let memory = {};
+  try { memory = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { memory = { hu: Math.random() < 0.5 }; }
+  const r = nextQuote(memory);
+  try { localStorage.setItem(KEY, JSON.stringify(r.memory)); } catch (e) {}
+  document.querySelector("#quote blockquote").textContent = "„" + r.quote.text + "”";
+  document.querySelector("#quote b").textContent = r.quote.author;
+  document.querySelector("#quote span").textContent = r.quote.source;
+}
+
+$("pw-toggle").addEventListener("click", () => {
+  const p = $("password"), show = p.type === "password";
+  p.type = show ? "text" : "password";
+  $("pw-toggle").textContent = show ? "Elrejt" : "Mutat";
+  $("pw-toggle").setAttribute("aria-label", show ? "Jelszó elrejtése" : "Jelszó megjelenítése");
+});
+
+async function authenticate(org, password) {
+  if (!org || !password) return { ok: false, message: "Töltsd ki mindkét mezőt." };
+  let res;
+  try {
+    res = await fetch(CONFIG.API_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "login", org: org, password: password }) });
+  } catch (e) { return { ok: false, message: "A szerver nem érhető el. Próbáld újra később." }; }
+  let d = null;
+  try { d = await res.json(); } catch (e) {}
+  if (res.ok && d && d.ok && d.token) {
+    try { sessionStorage.setItem("ed_session", JSON.stringify({ token: d.token, org: d.org, expires: d.expires })); }
+    catch (e) { return { ok: false, message: "A böngésző nem engedi a munkamenet tárolását." }; }
+    return { ok: true };
+  }
+  return { ok: false, message: res.status === 401 ? "Hibás szervezet vagy jelszó." : "A belépés nem sikerült." };
+}
+
+$("form").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  $("msg").textContent = "";
+  $("submit").disabled = true;
+  const r = await authenticate($("username").value.trim(), $("password").value);
+  if (r.ok) { window.location.replace(CONFIG.APP_URL); return; }
+  $("msg").textContent = r.message;
+  $("password").value = "";
+  $("submit").disabled = false;
+  $("password").focus();
+});
+</script>
+</body>
+</html>
